@@ -1,331 +1,376 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-<title>내 마음의 지문, 마인드프린트 🌈 — AI가 '나처럼' 말하는 법을 배우는 이야기</title>
-<meta name="description" content="AI가 사람마다 다른 '말투의 지문(마인드프린트)'을 배워서, 진짜 나처럼 글을 써 주는 연구를 초등학생도 알 수 있게 풀어낸 그림책입니다." />
-
-<!-- 카카오톡/페이스북/트위터 미리보기 썸네일 -->
-<meta property="og:type" content="website" />
-<meta property="og:title" content="내 마음의 지문, 마인드프린트 🌈" />
-<meta property="og:description" content="AI가 '나처럼' 말하는 법을 배우는 이야기 — 초등학생을 위한 연구 그림책" />
-<meta property="og:image" content="thumbnail.png" />
-<meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:image" content="thumbnail.png" />
-
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>마음 지문을 찾아라! ✍️ — 나처럼 글 쓰는 AI 이야기</title>
+<meta name="description" content="사람마다 다른 '마음의 지문(마인드프린트)'을 인공지능이 배워서, 진짜 나처럼 글을 써 주는 신나는 과학 그림책. 초등학생도 이해할 수 있어요!">
+<!-- Social thumbnail (Open Graph) -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="마음 지문을 찾아라! ✍️">
+<meta property="og:description" content="사람마다 다른 '마음의 지문'을 배워서 나처럼 글 쓰는 AI! 초등학생도 이해하는 과학 그림책.">
+<meta property="og:image" content="https://sdkparkforbi.github.io/mindprint-storybook/thumbnail.png">
+<meta property="og:url" content="https://sdkparkforbi.github.io/mindprint-storybook/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://sdkparkforbi.github.io/mindprint-storybook/thumbnail.png">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✍️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Jua&display=swap" rel="stylesheet">
 <style>
-  :root{
-    --pink:#ff8fb1; --peach:#ffd6a5; --yellow:#fdffb6; --green:#caffbf;
-    --blue:#9bf6ff; --indigo:#a0c4ff; --purple:#bdb2ff; --rose:#ffc6ff;
-    --ink:#3a2e4a; --paper:#fffaf3;
-  }
-  *{box-sizing:border-box; margin:0; padding:0;}
-  html,body{height:100%;}
-  body{
-    font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
-    background:linear-gradient(135deg,#a0c4ff 0%,#bdb2ff 50%,#ffc6ff 100%);
-    color:var(--ink);
-    display:flex; align-items:center; justify-content:center;
-    min-height:100vh; overflow:hidden; padding:16px;
-  }
-  /* 책 */
-  #book{
-    position:relative;
-    width:min(92vw,560px);
-    height:min(88vh,820px);
-    background:var(--paper);
-    border-radius:28px;
-    box-shadow:0 24px 60px rgba(58,46,74,.35), inset 0 0 0 6px rgba(255,255,255,.6);
-    overflow:hidden;
-  }
-  .page{
-    position:absolute; inset:0;
-    display:none;
-    flex-direction:column;
-    align-items:center; justify-content:center;
-    text-align:center;
-    padding:34px 28px 96px;
-    opacity:0;
-    transition:opacity .45s ease;
-  }
-  .page.active{display:flex; opacity:1; animation:pop .5s ease;}
-  @keyframes pop{from{transform:scale(.97);opacity:0} to{transform:scale(1);opacity:1}}
-  .art{width:min(64vw,290px); height:min(42vh,290px); margin-bottom:10px;}
-  .art svg{width:100%; height:100%; overflow:visible;}
-  h1{font-size:clamp(26px,7vw,40px); line-height:1.25; margin-bottom:10px;}
-  h2{font-size:clamp(22px,6vw,30px); line-height:1.3; margin-bottom:14px; color:#5a4a78;}
-  p{font-size:clamp(16px,4.4vw,20px); line-height:1.65; max-width:30ch; color:#4a3d5e;}
-  .big{font-size:clamp(18px,5vw,23px); font-weight:700;}
-  .tag{display:inline-block; background:var(--yellow); border-radius:999px;
-       padding:6px 16px; font-weight:700; font-size:15px; margin-bottom:16px; color:#7a6a00;
-       box-shadow:0 3px 0 rgba(0,0,0,.06);}
-  .bubble{background:#fff; border:3px solid var(--indigo); border-radius:18px;
-       padding:12px 16px; margin-top:8px; font-size:clamp(15px,4vw,18px); max-width:30ch;
-       box-shadow:0 6px 0 rgba(160,196,255,.4);}
-  .me{border-color:var(--pink); box-shadow:0 6px 0 rgba(255,143,177,.4);}
-  /* 표지 */
-  #p0{background:radial-gradient(circle at 50% 30%,#fff7ff, #ffe3f1 70%);}
-  #p0 .sub{font-size:clamp(15px,4vw,18px); color:#9a6a8a; margin-top:6px;}
-  .credit{font-size:13px; color:#a08; opacity:.7; margin-top:18px;}
-  /* 점수 막대 */
-  .bars{display:flex; gap:14px; align-items:flex-end; height:160px; margin:6px 0 4px;}
-  .bar{width:46px; background:var(--indigo); border-radius:10px 10px 0 0; position:relative;
-       display:flex; align-items:flex-start; justify-content:center; color:#fff; font-weight:800; font-size:13px; padding-top:6px;}
-  .bar span{position:absolute; bottom:-26px; color:var(--ink); font-size:12px; font-weight:700; width:70px;}
-  .bar.win{background:linear-gradient(180deg,#ff8fb1,#ff5d8f);}
-  /* 링크 카드 */
-  .links{display:flex; flex-direction:column; gap:12px; width:100%; max-width:340px; margin-top:6px;}
-  .links a{display:flex; align-items:center; gap:12px; text-decoration:none;
-       background:#fff; border-radius:16px; padding:13px 16px; color:var(--ink);
-       font-weight:700; font-size:16px; border:2px solid #eee;
-       box-shadow:0 4px 0 rgba(0,0,0,.06); transition:transform .15s;}
-  .links a:active{transform:translateY(2px);}
-  .links .ico{font-size:24px;}
-  .links small{display:block; font-weight:500; font-size:12px; color:#888;}
-  /* 컨트롤 */
-  #controls{position:absolute; bottom:0; left:0; right:0; height:78px;
-       display:flex; align-items:center; justify-content:space-between; padding:0 22px;
-       background:linear-gradient(0deg,rgba(255,250,243,1),rgba(255,250,243,0));}
-  .nav{border:none; cursor:pointer; background:var(--purple); color:#fff;
-       width:54px; height:54px; border-radius:50%; font-size:24px; font-weight:800;
-       box-shadow:0 5px 0 #8f7fd9; transition:transform .1s;}
-  .nav:active{transform:translateY(3px); box-shadow:0 2px 0 #8f7fd9;}
-  .nav:disabled{opacity:.3; box-shadow:none; cursor:default;}
-  #dots{display:flex; gap:7px; flex-wrap:wrap; justify-content:center; max-width:60%;}
-  .dot{width:9px; height:9px; border-radius:50%; background:#d9cde9; transition:.2s;}
-  .dot.on{background:var(--pink); transform:scale(1.4);}
-  .pagenum{position:absolute; top:14px; right:18px; font-size:13px; color:#b3a; opacity:.6; font-weight:700;}
-  .hint{position:absolute; top:14px; left:18px; font-size:12px; color:#aaa;}
+:root{
+  --ink:#2b2440; --paper:#fff8ee; --sky:#bfe7ff; --grass:#cdeecb;
+  --pink:#ff9ec4; --red:#ff5d6c; --amber:#ffc24b; --blue:#4aa3ff; --navy:#2c5f8a;
+  --good:#2ec16b; --shadow:#5b5570;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0; font-family:'Gaegu',system-ui,sans-serif; color:var(--ink);
+  background:linear-gradient(180deg,#fff8ee,#ffeef6 40%,#eaf6ff);
+  font-size:20px; line-height:1.6; overflow-x:hidden;
+}
+.wrap{max-width:860px; margin:0 auto; padding:0 18px 80px;}
+h1,h2,h3{font-family:'Jua',sans-serif; line-height:1.25; margin:0;}
+.scene{
+  background:var(--paper); border:5px solid #ffe2b8; border-radius:28px;
+  padding:30px 26px; margin:26px 0; box-shadow:0 12px 0 rgba(255,180,120,.18), 0 18px 40px rgba(120,80,40,.12);
+  position:relative; opacity:0; transform:translateY(28px) scale(.98);
+  transition:all .7s cubic-bezier(.2,.8,.2,1);
+}
+.scene.show{opacity:1; transform:none;}
+.scene .num{
+  position:absolute; top:-18px; left:24px; background:var(--amber); color:#fff;
+  font-family:'Jua'; padding:4px 16px; border-radius:20px; font-size:18px;
+  box-shadow:0 4px 0 #e09b1f;
+}
+.scene h2{font-size:30px; margin:6px 0 14px; color:var(--navy);}
+p{margin:10px 0;}
+
+/* Cover */
+.cover{
+  text-align:center; color:#fff; border:none;
+  background:radial-gradient(120% 120% at 50% 0%, #ff9ec4 0%, #b06ab3 50%, #4a55c8 100%);
+  border-radius:32px; padding:38px 24px 30px; margin-top:22px;
+  box-shadow:0 20px 50px rgba(120,60,160,.35); opacity:1; transform:none;
+}
+.cover h1{font-size:46px; text-shadow:3px 4px 0 rgba(0,0,0,.18); margin-bottom:6px;}
+.cover .sub{font-size:22px; opacity:.95;}
+.cover .badge{display:inline-block; margin-top:14px; background:#fff; color:var(--navy);
+  padding:8px 18px; border-radius:30px; font-family:'Jua'; box-shadow:0 6px 0 rgba(0,0,0,.15);}
+.bounce{animation:bob 2.6s ease-in-out infinite;}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+.float-slow{animation:bob 4s ease-in-out infinite;}
+
+/* Dialogue */
+.talk{display:flex; gap:12px; align-items:flex-start; margin:14px 0;}
+.talk .who{flex:0 0 auto; width:62px; text-align:center;}
+.talk .who .face{font-size:40px; display:block; line-height:1;}
+.talk .who .name{font-size:14px; font-weight:700; color:var(--shadow);}
+.bubble{
+  position:relative; background:#fff; border:3px solid #ffd9a8; border-radius:18px;
+  padding:12px 16px; flex:1; box-shadow:0 5px 0 rgba(255,190,130,.25); font-size:21px;
+}
+.bubble:before{content:''; position:absolute; left:-12px; top:18px; width:0;height:0;
+  border:8px solid transparent; border-right-color:#ffd9a8;}
+.talk.villain .bubble{background:#efe9ff; border-color:#c9b9ff; box-shadow:0 5px 0 rgba(150,120,220,.2);}
+.talk.villain .bubble:before{border-right-color:#c9b9ff;}
+.talk.hero .bubble{background:#e7f4ff; border-color:#a9d6ff;}
+.talk.hero .bubble:before{border-right-color:#a9d6ff;}
+.talk.user .bubble{background:#fff0f6; border-color:#ffc0dd;}
+.talk.user .bubble:before{border-right-color:#ffc0dd;}
+
+/* Term box (어려운 말 = 사각 박스) */
+.term{
+  border:3px dashed var(--red); background:#fff3f5; border-radius:14px;
+  padding:12px 16px 12px 48px; margin:16px 0; position:relative; font-size:18px;
+}
+.term:before{content:'❓'; position:absolute; left:14px; top:12px; font-size:24px;}
+.term b{color:var(--red); font-family:'Jua';}
+.term .tag{display:inline-block; background:var(--red); color:#fff; font-family:'Jua';
+  font-size:13px; padding:1px 9px; border-radius:10px; margin-right:6px; vertical-align:2px;}
+
+/* Drama callouts */
+.boom{font-family:'Jua'; text-align:center; font-size:32px; color:var(--red);
+  margin:18px 0; text-shadow:2px 3px 0 #ffd1d7;}
+.suspense{font-family:'Jua'; text-align:center; font-size:24px; color:var(--shadow); letter-spacing:3px;}
+
+/* Result dot grids */
+.score{display:flex; gap:18px; flex-wrap:wrap; justify-content:center; margin:18px 0;}
+.card{flex:1 1 220px; background:#fff; border-radius:18px; padding:16px; text-align:center;
+  border:3px solid #eee;}
+.card.win{border-color:var(--good); box-shadow:0 0 0 4px #d8f6e4;}
+.grid{display:grid; grid-template-columns:repeat(10,1fr); gap:3px; margin:10px auto; max-width:200px;}
+.dot{aspect-ratio:1; border-radius:50%; background:#d9d4e6;}
+.dot.on{background:var(--good); box-shadow:0 0 6px rgba(46,193,107,.7);}
+.card .big{font-family:'Jua'; font-size:38px;}
+.card.lose .big{color:var(--shadow);} .card.win .big{color:var(--good);}
+.card.mid .big{color:var(--amber);}
+
+/* Figure */
+figure{margin:16px 0; text-align:center;}
+figure img{max-width:100%; border-radius:14px; border:3px solid #ffe2b8;}
+figcaption{font-size:15px; color:var(--shadow); margin-top:6px;}
+
+/* Links */
+.links a{display:flex; align-items:center; gap:12px; text-decoration:none; color:var(--ink);
+  background:#fff; border:3px solid #ffe2b8; border-radius:16px; padding:12px 16px; margin:10px 0;
+  transition:transform .15s, box-shadow .15s; font-size:19px;}
+.links a:hover{transform:translateY(-3px); box-shadow:0 8px 0 rgba(255,190,130,.3);}
+.links .ic{font-size:28px;} .links small{color:var(--shadow); display:block; font-size:14px;}
+
+.note{font-size:15px; color:var(--shadow); background:#f3eeff; border-radius:12px; padding:10px 14px; margin-top:12px;}
+.foot{text-align:center; color:var(--shadow); font-size:15px; margin-top:30px;}
+details.bonus{background:#eef6ff; border:3px solid #cfe6ff; border-radius:14px; padding:8px 16px; margin-top:14px;}
+details.bonus summary{cursor:pointer; font-family:'Jua'; color:var(--navy);}
+
+@media(max-width:560px){
+  body{font-size:18px;} .cover h1{font-size:34px;} .scene h2{font-size:24px;}
+  .scene{padding:24px 16px;}
+}
 </style>
 </head>
 <body>
-<div id="book">
+<div class="wrap">
 
-  <!-- 0. 표지 -->
-  <section class="page" id="p0">
-    <div class="art">
-      <svg viewBox="0 0 200 200">
-        <defs>
-          <radialGradient id="fp" cx="50%" cy="50%" r="60%">
-            <stop offset="0%" stop-color="#ff8fb1"/><stop offset="100%" stop-color="#bdb2ff"/>
-          </radialGradient>
-        </defs>
-        <g fill="none" stroke="url(#fp)" stroke-width="3.4" stroke-linecap="round">
-          <path d="M100 40a55 55 0 0 1 55 55c0 18-4 36-12 52"/>
-          <path d="M100 56a39 39 0 0 1 39 42c-1 22-6 38-14 52"/>
-          <path d="M100 72a23 23 0 0 1 23 26c-1 26-8 44-16 58"/>
-          <path d="M100 88a8 8 0 0 1 8 9c-1 30-10 50-18 66"/>
-          <path d="M100 40a55 55 0 0 0-55 55c0 20 5 40 14 58"/>
-          <path d="M100 56a39 39 0 0 0-39 42c1 24 8 42 16 56"/>
-          <path d="M100 72a23 23 0 0 0-23 26c1 28 10 48 18 62"/>
+  <!-- ===================== COVER ===================== -->
+  <header class="cover">
+    <div class="bounce" style="font-size:0;">
+      <svg width="280" height="180" viewBox="0 0 280 180" role="img" aria-label="글 쓰는 AI 로봇과 마음 지문">
+        <!-- fingerprint -->
+        <g fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity=".85">
+          <path d="M205 60a40 40 0 0 1 40 40c0 16-3 30-9 44"/>
+          <path d="M205 74a26 26 0 0 1 26 28c-1 16-6 30-12 42"/>
+          <path d="M205 88a13 13 0 0 1 13 14c-1 18-8 32-14 44"/>
+          <path d="M205 60a40 40 0 0 0-40 40c0 16 3 30 9 44"/>
+          <path d="M205 74a26 26 0 0 0-26 28c1 16 6 30 12 42"/>
         </g>
-        <text x="100" y="118" font-size="34" text-anchor="middle">😊</text>
-      </svg>
-    </div>
-    <h1>내 마음의 지문,<br/>마인드프린트 🌈</h1>
-    <p class="sub">AI가 '나처럼' 말하는 법을<br/>배우는 이야기</p>
-    <p class="credit">CHA대학교 AI헬스케어융합학과 연구를<br/>초등학생도 알 수 있게 풀어 썼어요</p>
-  </section>
-
-  <!-- 1. 문제 -->
-  <section class="page" id="p1">
-    <span class="tag">1장 · 똑똑한 로봇의 고민</span>
-    <div class="art">
-      <svg viewBox="0 0 200 200">
-        <rect x="60" y="70" width="80" height="70" rx="14" fill="#a0c4ff"/>
-        <circle cx="82" cy="100" r="9" fill="#fff"/><circle cx="118" cy="100" r="9" fill="#fff"/>
-        <circle cx="82" cy="100" r="4" fill="#3a2e4a"/><circle cx="118" cy="100" r="4" fill="#3a2e4a"/>
-        <rect x="86" y="120" width="28" height="6" rx="3" fill="#fff"/>
-        <line x1="100" y1="70" x2="100" y2="52" stroke="#7a8" stroke-width="3"/><circle cx="100" cy="50" r="6" fill="#ff8fb1"/>
-        <rect x="70" y="40" width="90" height="26" rx="8" fill="#fff" stroke="#a0c4ff" stroke-width="2"/>
-        <text x="115" y="58" font-size="13" text-anchor="middle">이거 추천!</text>
-      </svg>
-    </div>
-    <p>추천 로봇은 <b class="big">"무엇을 살까?"</b> 는 잘 골라줘요.</p>
-    <p>그런데 누구에게나 <b>똑같은 말투</b>로 이야기해요. 조금 딱딱하죠?</p>
-  </section>
-
-  <!-- 2. 사람마다 말투가 다름 -->
-  <section class="page" id="p2">
-    <span class="tag">2장 · 우리는 모두 달라요</span>
-    <div class="art">
-      <svg viewBox="0 0 200 200">
-        <circle cx="62" cy="80" r="26" fill="#ffd6a5"/><text x="62" y="88" font-size="26" text-anchor="middle">😆</text>
-        <circle cx="138" cy="80" r="26" fill="#caffbf"/><text x="138" y="88" font-size="26" text-anchor="middle">🙂</text>
-      </svg>
-    </div>
-    <div class="bubble me">"완전 대박!! 진짜 좋아요 😍"</div>
-    <div class="bubble">"음, 쓸 만합니다. 무난하네요."</div>
-    <p style="margin-top:12px">같은 물건도 <b>사람마다 다르게</b> 표현해요. 신나게, 또는 차분하게요.</p>
-  </section>
-
-  <!-- 3. 마음의 지문 -->
-  <section class="page" id="p3">
-    <span class="tag">3장 · 마음에도 지문이 있어요</span>
-    <div class="art">
-      <svg viewBox="0 0 200 200">
-        <g fill="none" stroke="#bdb2ff" stroke-width="3.2" stroke-linecap="round">
-          <path d="M100 50a45 45 0 0 1 45 45c0 16-3 30-9 44"/>
-          <path d="M100 64a32 32 0 0 1 32 34c-1 18-6 32-12 44"/>
-          <path d="M100 78a18 18 0 0 1 18 20c-1 22-8 36-14 48"/>
-          <path d="M100 50a45 45 0 0 0-45 45c0 18 4 34 11 48"/>
-          <path d="M100 64a32 32 0 0 0-32 34c1 20 7 34 13 46"/>
-          <path d="M100 78a18 18 0 0 0-18 20c1 24 9 38 15 50"/>
+        <!-- robot writing -->
+        <g class="bounce">
+          <rect x="55" y="58" width="64" height="56" rx="15" fill="#cfe9ff" stroke="#3f7fd0" stroke-width="4"/>
+          <circle cx="74" cy="84" r="8" fill="#fff" stroke="#3f7fd0" stroke-width="3"/><circle cx="74" cy="84" r="3" fill="#2b2440"/>
+          <circle cx="100" cy="84" r="8" fill="#fff" stroke="#3f7fd0" stroke-width="3"/><circle cx="100" cy="84" r="3" fill="#2b2440"/>
+          <rect x="80" y="98" width="16" height="5" rx="2.5" fill="#3f7fd0"/>
+          <line x1="87" y1="58" x2="87" y2="46" stroke="#3f7fd0" stroke-width="4"/><circle cx="87" cy="43" r="5" fill="#ffd84a"/>
+          <!-- pencil -->
+          <line x1="120" y1="132" x2="158" y2="96" stroke="#ffc24b" stroke-width="10" stroke-linecap="round"/>
+          <polygon points="158,96 168,86 164,100" fill="#ff9ec4"/>
+          <polygon points="164,100 168,86 170,94" fill="#2b2440"/>
         </g>
       </svg>
     </div>
-    <p>손가락 지문이 사람마다 다른 것처럼,</p>
-    <p><b class="big">글 쓰는 방법</b>에도 나만의 무늬가 있어요.<br/>이걸 <b style="color:#a06">마인드프린트(마음 지문)</b>라고 불러요!</p>
+    <h1>마음 지문을<br>찾아라! ✍️</h1>
+    <div class="sub">나처럼 글 쓰는 AI의 두근두근 이야기</div>
+    <div class="badge">✨ 초등학생도 이해하는 과학 그림책 ✨</div>
+  </header>
+
+  <!-- ===================== CHARACTERS ===================== -->
+  <section class="scene">
+    <span class="num">등장인물</span>
+    <h2>오늘의 주인공들 🎭</h2>
+    <div class="talk hero"><div class="who"><span class="face">🤖</span><span class="name">글봇</span></div>
+      <div class="bubble"><b>글 쓰는 AI, 글봇!</b> 사람들이 어떻게 글을 쓰는지 배워서, <b>그 사람처럼</b> 후기를 써 주는 인공지능이에요.</div></div>
+    <div class="talk"><div class="who"><span class="face">👩‍🔬</span><span class="name">차 박사님</span></div>
+      <div class="bubble">호기심 많은 과학자 선생님. 글봇에게 숙제를 내주고 “진짜 그 사람답게 썼나?” 함께 채점해요.</div></div>
+    <div class="talk villain"><div class="who"><span class="face">🦜</span><span class="name">따라쟁이 봇</span></div>
+      <div class="bubble">오늘의 말썽꾸러기! “사람들 다 비슷하지 뭐~ <b>평범하게</b> 쓰면 돼!” 하고 누구에게나 똑같은 말투로 쓰는 얄미운 로봇이에요.</div></div>
   </section>
 
-  <!-- 4. AI 가르치기 -->
-  <section class="page" id="p4">
-    <span class="tag">4장 · AI에게 나를 알려주기</span>
-    <div class="art">
-      <svg viewBox="0 0 200 200">
-        <g>
-          <rect x="20" y="40" width="46" height="26" rx="5" fill="#ffc6ff"/>
-          <rect x="20" y="74" width="46" height="26" rx="5" fill="#9bf6ff"/>
-          <rect x="20" y="108" width="46" height="26" rx="5" fill="#fdffb6"/>
-          <rect x="20" y="142" width="46" height="26" rx="5" fill="#caffbf"/>
-          <rect x="20" y="6" width="46" height="26" rx="5" fill="#ffd6a5"/>
-        </g>
-        <path d="M70 100 H110" stroke="#a06" stroke-width="3" marker-end="url(#a)"/>
-        <defs><marker id="a" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 z" fill="#a06"/></marker></defs>
-        <rect x="116" y="64" width="70" height="64" rx="14" fill="#a0c4ff"/>
-        <circle cx="136" cy="92" r="7" fill="#fff"/><circle cx="166" cy="92" r="7" fill="#fff"/>
-        <text x="151" y="118" font-size="12" text-anchor="middle" fill="#fff">배우는 중!</text>
-      </svg>
+  <!-- ===================== SCENE 1 ===================== -->
+  <section class="scene">
+    <span class="num">제1장</span>
+    <h2>추천은 잘하는데… 말투가 똑같아요 🤔</h2>
+    <p>인터넷 가게의 추천 로봇은 <b>“이 물건 어때요?”</b> 하고 잘 골라줘요. 그런데 누구에게나 <b>똑같이 딱딱한 말투</b>로만 말해요.</p>
+    <div class="talk villain"><div class="who"><span class="face">🦜</span><span class="name">따라쟁이 봇</span></div>
+      <div class="bubble">“본 제품은 매우 우수합니다. 구매를 권장합니다.” …누구한테나 이렇게 말하면 되지! 🤷</div></div>
+    <div class="talk"><div class="who"><span class="face">👩‍🔬</span><span class="name">차 박사님</span></div>
+      <div class="bubble">음… 뭔가 아쉬워. 같은 말이라도 <b>나처럼</b> 말해주면 훨씬 정답고 믿음이 갈 텐데! 🤔</div></div>
+    <div class="term"><span class="tag">추천 시스템</span><b>추천 시스템</b>은 <b>“무엇을 살까?”</b>를 대신 골라주는 똑똑한 컴퓨터예요. 그런데 <b>“어떻게 말할까?”</b>까지는 잘 몰랐대요.</div>
+  </section>
+
+  <!-- ===================== SCENE 2 ===================== -->
+  <section class="scene">
+    <span class="num">제2장</span>
+    <h2>사람마다 말투가 달라요 🗣️</h2>
+    <p>똑같은 립밤을 써도, 사람마다 후기를 <b>아주 다르게</b> 써요. 한번 들어볼까요?</p>
+    <div class="talk user"><div class="who"><span class="face">👧</span><span class="name">민지</span></div>
+      <div class="bubble">완전 대박!! 촉촉하고 향도 좋아요 😍 강추강추!!</div></div>
+    <div class="talk user"><div class="who"><span class="face">👵</span><span class="name">할머니</span></div>
+      <div class="bubble">음, 발림이 부드럽고 무난합니다. 그런대로 쓸 만하네요.</div></div>
+    <div class="talk hero"><div class="who"><span class="face">🤖</span><span class="name">글봇</span></div>
+      <div class="bubble">우와! 같은 물건인데 <b>고르는 낱말도, 기분도, 끝맺는 말투도</b> 완전 다르네요! 🔍</div></div>
+  </section>
+
+  <!-- ===================== SCENE 3 ===================== -->
+  <section class="scene">
+    <span class="num">제3장</span>
+    <h2>마음에도 ‘지문’이 있어요 🌀</h2>
+    <p>손가락 지문이 사람마다 다르듯, <b>글 쓰는 방법</b>에도 나만의 무늬가 있어요. 좋아하는 낱말, 칭찬하는 방식, 기분을 드러내는 말투까지요.</p>
+    <div class="talk"><div class="who"><span class="face">👩‍🔬</span><span class="name">차 박사님</span></div>
+      <div class="bubble">바로 그거야! 그 사람만의 글쓰기 무늬를 우리는 <b>‘마인드프린트(마음 지문)’</b>라고 부르기로 했어. 💡</div></div>
+    <div class="term"><span class="tag">마인드프린트</span><b>마인드프린트(Mindprint·마음 지문)</b> — 내가 쓴 글에 숨어 있는 <b>나만의 표현 무늬</b>예요. 낱말, 기분, 말투를 모두 합친 ‘글쓰기 지문’이죠!</div>
+  </section>
+
+  <!-- ===================== SCENE 4 ===================== -->
+  <section class="scene">
+    <span class="num">제4장</span>
+    <h2>비밀 무기 1: 내 리뷰 5개로 배우기 📒</h2>
+    <p>글봇은 마음 지문을 알아내려고, 내가 <b>예전에 쓴 후기 5개</b>를 읽어요. 그리고 “아하, 이 사람은 이렇게 말하는구나!” 하고 흉내 내는 법을 배우죠.</p>
+    <div class="talk hero"><div class="who"><span class="face">🤖</span><span class="name">글봇</span></div>
+      <div class="bubble">민지는 느낌표를 좋아하고 😍를 잘 쓰네! 그럼 민지 후기는 <b>신나는 말투</b>로 써야지! ✏️</div></div>
+    <div class="term"><span class="tag">학습</span><b>학습</b>은 인공지능이 <b>예시를 보며 똑똑해지는 것</b>이에요. 사람이 책을 읽고 공부하는 것과 비슷해요.</div>
+    <div class="term"><span class="tag">최근 리뷰 5개</span><b>최근 리뷰 5개</b> — 그 사람이 <b>방금 전까지 쓴 후기들</b>이에요. 지금의 말투를 가장 잘 보여주는 힌트랍니다.</div>
+  </section>
+
+  <!-- ===================== SCENE 5 ===================== -->
+  <section class="scene">
+    <span class="num">제5장</span>
+    <h2>비밀 무기 2: 공정한 시합 ⚖️</h2>
+    <p>시합은 공정해야겠죠? 그래서 차 박사님은 <b>모든 로봇에게 물건 정보를 똑같이</b> 나눠줘요. 그래야 “누가 더 <b>나답게</b> 썼나”만 정확히 겨룰 수 있거든요.</p>
+    <div class="talk"><div class="who"><span class="face">👩‍🔬</span><span class="name">차 박사님</span></div>
+      <div class="bubble">물건에 대한 정보는 모두 똑같이! 이제 진짜 실력, <b>‘나다움’</b>으로만 승부하는 거야. 💪</div></div>
+    <div class="term"><span class="tag">공정한 비교</span><b>공정한 비교</b> — 한쪽만 유리하지 않게 <b>조건을 똑같이</b> 맞추는 거예요. 그래야 시합 결과를 믿을 수 있어요.</div>
+  </section>
+
+  <!-- ===================== SCENE 6 ===================== -->
+  <section class="scene">
+    <span class="num">제6장</span>
+    <h2>첫 번째 채점: 내용이 맞았나? 🎯</h2>
+    <p>글봇이 쓴 후기와 <b>진짜 내가 쓴 후기</b>를 나란히 놓고, 얼마나 <b>비슷한 이야기</b>인지 점수를 매겨요.</p>
+    <div class="talk hero"><div class="who"><span class="face">🤖</span><span class="name">글봇</span></div>
+      <div class="bubble">‘촉촉하다, 향이 좋다’ 같은 내용이 진짜 후기랑 겹치면 점수가 쑥쑥 올라가요! 🎯</div></div>
+    <div class="term"><span class="tag">코사인 유사도</span><b>코사인 유사도</b> — 두 글이 <b>얼마나 비슷한 뜻</b>인지 재는 자예요. <b>0이면 딴판, 1에 가까우면 똑 닮은</b> 거예요.</div>
+  </section>
+
+  <!-- ===================== SCENE 7 ===================== -->
+  <section class="scene">
+    <span class="num">제7장</span>
+    <h2>두 번째 채점: 말투까지 나다웠나? ✍️</h2>
+    <p>내용만 맞으면 끝일까요? 아니에요! <b>말투까지 ‘나’다워야</b> 진짜 내 글이죠. 그런데 이걸 잴 자가 없었어요. 그래서 연구팀이 <b>새로운 자</b>를 직접 만들었답니다!</p>
+    <div class="talk"><div class="who"><span class="face">👩‍🔬</span><span class="name">차 박사님</span></div>
+      <div class="bubble">짜잔~ 말투가 얼마나 그 사람다운지 재는 새 점수, <b>‘마음 지문 점수’</b>를 발명했어! 🎉</div></div>
+    <div class="term"><span class="tag">MCS · 마음 지문 점수</span><b>MCS(마인드프린트 점수)</b> — 글의 <b>말투·분위기가 얼마나 ‘나’다운지</b>를 재는, 이 연구가 처음 만든 자예요. 내용이 아니라 <b>‘느낌’</b>을 채점하죠!</div>
+  </section>
+
+  <!-- ===================== SCENE 8 ===================== -->
+  <section class="scene">
+    <span class="num">제8장</span>
+    <h2>사람 탐정단도 별점을 매겨요 ⭐</h2>
+    <p>컴퓨터만 믿을 순 없겠죠? 그래서 <b>사람 선생님들</b>이 직접 읽어보고 <b>5가지 질문</b>으로 별점을 줘요.</p>
+    <div class="talk"><div class="who"><span class="face">🧑‍🏫</span><span class="name">평가단</span></div>
+      <div class="bubble">① 무엇을 칭찬했나 ② 기분이 같나 ③ 무엇을 중요하게 봤나 ④ 끝맺는 말투가 같나 ⑤ 한국어가 자연스러운가 — 별점 출발! ⭐⭐⭐</div></div>
+    <div class="term"><span class="tag">루브릭</span><b>루브릭</b> — <b>채점 기준표</b>예요. 똑같은 잣대로 공정하게 점수를 매기게 도와줘요.</div>
+  </section>
+
+  <!-- ===================== SCENE 9 (RESULT) ===================== -->
+  <section class="scene">
+    <span class="num">제9장 · 대결!</span>
+    <h2>두구두구… 누가 가장 ‘나’다웠을까? 🥁</h2>
+    <p class="suspense">마음 지문 점수, 100점 만점으로 보면…?</p>
+    <div class="score">
+      <div class="card lose">
+        <div>🦜 <b>따라쟁이 봇</b><br><small>(내 글을 안 봄)</small></div>
+        <div class="grid" id="g1"></div>
+        <div class="big" id="s1">?</div><div>점 😢</div>
+      </div>
+      <div class="card mid">
+        <div>👯 <b>쌍둥이 친구</b><br><small>(나랑 닮은 사람 흉내)</small></div>
+        <div class="grid" id="g2"></div>
+        <div class="big" id="s2">?</div><div>점 🙂</div>
+      </div>
+      <div class="card win">
+        <div>🤖 <b>우리 글봇</b><br><small>(내 리뷰 5개 학습)</small></div>
+        <div class="grid" id="g3"></div>
+        <div class="big" id="s3">?</div><div>점 🎉</div>
+      </div>
     </div>
-    <p>내가 예전에 쓴 <b class="big">리뷰 5개</b>를 AI에게 보여줘요.</p>
-    <p>AI는 그걸 읽고 <b>"아, 이 사람은 이렇게 말하는구나!"</b> 하고 내 말투를 배워요.</p>
+    <div class="boom" id="reveal" style="opacity:.25;">우리 글봇이 가장 ‘나’답게 썼어요!! 🎊</div>
+    <p style="text-align:center;">초록 점 = 나다움 점수! 놀랍게도 <b>나랑 가장 닮은 친구</b>조차 진짜 내 마음 지문은 따라오지 못했어요. <b>오직 내 글을 배운 글봇만</b> 해낼 수 있었답니다.</p>
+    <details class="bonus"><summary>🔬 어른용 보너스: 진짜 실험 그래프 보기</summary>
+      <figure>
+        <img src="results_chart.png" alt="MCS 막대그래프">
+        <figcaption>실제 연구 결과(MCS). 내 글을 학습한 모델이 가장 높고, 가장 비슷한 사용자(쌍둥이 친구)도 이를 대신하지 못했습니다. Amazon Beauty 리뷰 979명 · GPT-5.4-mini 기준, 코사인 0.551 / MCS 0.586.</figcaption>
+      </figure>
+    </details>
   </section>
 
-  <!-- 5. 확인 1: 내용 -->
-  <section class="page" id="p5">
-    <span class="tag">5장 · 첫 번째 확인: 내용이 맞나?</span>
-    <div class="art">
-      <svg viewBox="0 0 200 200">
-        <circle cx="70" cy="100" r="34" fill="#9bf6ff" opacity=".8"/>
-        <circle cx="120" cy="100" r="34" fill="#ffc6ff" opacity=".8"/>
-        <text x="95" y="106" font-size="22" text-anchor="middle">🤝</text>
-        <text x="100" y="170" font-size="15" text-anchor="middle" fill="#4a3d5e">얼마나 겹칠까?</text>
-      </svg>
-    </div>
-    <p>AI가 쓴 글과 <b>진짜 내 글</b>이 얼마나 비슷한지 재요.</p>
-    <p>이 점수를 <b style="color:#069">코사인 유사도</b>라고 해요. (0에 가까우면 다르고, 1에 가까우면 똑같아요!)</p>
+  <!-- ===================== SCENE 10 (END) ===================== -->
+  <section class="scene">
+    <span class="num">제10장 · 결말</span>
+    <h2>이제 AI가 ‘내 목소리’로 말해요 💖</h2>
+    <div class="talk villain"><div class="who"><span class="face">😵</span><span class="name">따라쟁이 봇</span></div>
+      <div class="bubble">사람들이… 다 똑같은 게 아니었어?! 으악, 내가 졌다아~ 😱</div></div>
+    <div class="talk"><div class="who"><span class="face">👩‍🔬</span><span class="name">차 박사님</span></div>
+      <div class="bubble">잘했어, 글봇! 이제 추천도 <b>‘그 사람의 말투’</b>로 해줄 수 있겠는걸. 고마워! 💖</div></div>
+    <div class="term" style="border-color:var(--good); background:#eafbf1;">
+      <span class="tag" style="background:var(--good);">오늘의 교훈</span>
+      <b style="color:var(--good);">“사람마다 마음의 지문이 달라요!”</b> ① 내가 쓴 글을 <b>보고 배우고</b>, ② 내용뿐 아니라 <b>말투까지</b> 채점하면, ③ AI도 <b>진짜 나처럼</b> 글을 쓸 수 있어요.</div>
   </section>
 
-  <!-- 6. 확인 2: 말투 (MCS) -->
-  <section class="page" id="p6">
-    <span class="tag">6장 · 두 번째 확인: 말투가 맞나?</span>
-    <div class="art">
-      <svg viewBox="0 0 200 200">
-        <g fill="none" stroke="#ff8fb1" stroke-width="3" stroke-linecap="round">
-          <path d="M100 56a40 40 0 0 1 40 40c0 14-3 28-8 40"/>
-          <path d="M100 70a26 26 0 0 1 26 28c-1 16-6 28-11 40"/>
-          <path d="M100 56a40 40 0 0 0-40 40c0 16 4 30 10 42"/>
-          <path d="M100 70a26 26 0 0 0-26 28c1 18 7 30 12 42"/>
-        </g>
-        <text x="100" y="108" font-size="26" text-anchor="middle">⭐</text>
-      </svg>
-    </div>
-    <p>내용이 맞아도, <b class="big">말투까지</b> 나다워야 진짜죠!</p>
-    <p>그래서 연구팀은 말투가 얼마나 '나'다운지 재는 새 점수를 만들었어요. 이름은 <b style="color:#a06">MCS(마인드프린트 점수)</b>!</p>
+  <!-- ===================== LINKS ===================== -->
+  <section class="scene links">
+    <span class="num">더 알아보기</span>
+    <h2>진짜 연구가 궁금하다면? 📚</h2>
+    <p>이 그림책은 실제 과학 연구 <b>“마인드프린트로 사용자 후기 예측하기”</b>를 쉽게 풀어 쓴 거예요. 진짜 논문과 실험 프로그램을 구경해 보세요!</p>
+
+    <a href="https://drive.google.com/file/d/14JWFU2rLZsl-6AhzdQW12eOc3bSnaUZM/view?usp=drivesdk" target="_blank" rel="noopener"><span class="ic">📄</span><span><b>우리 연구 논문 (어른용)</b><small>마인드프린트로 ‘나처럼 쓰는 법’을 정리한 진짜 논문</small></span></a>
+    <a href="https://colab.research.google.com/drive/1na5UMbAsYTUB84DvMwaacubI-tHPKzmA" target="_blank" rel="noopener"><span class="ic">🧪</span><span><b>실험 프로그램 ① (GPT-5.4-mini)</b><small>그래프와 결과를 직접 다시 만들어 보는 코드 (Colab)</small></span></a>
+    <a href="https://colab.research.google.com/drive/11qsWnPr-KsFYfU-UthY1FefbEpgLBlwN" target="_blank" rel="noopener"><span class="ic">🧪</span><span><b>실험 프로그램 ② (GPT-4o-mini)</b><small>더 가볍고 저렴한 모델로 한 실험 (Colab)</small></span></a>
+    <a href="https://sdkparkforbi.github.io/review-validation/" target="_blank" rel="noopener"><span class="ic">✅</span><span><b>사람 평가 도구</b><small>AI 후기와 진짜 후기를 사람이 직접 채점하는 곳</small></span></a>
+    <a href="https://drive.google.com/drive/folders/1dUM8b2-C5lbns0MYKwZ8zZliHtlWdiXg" target="_blank" rel="noopener"><span class="ic">📁</span><span><b>구글 드라이브 자료실</b><small>논문·프로그램·평가표 모음 (Google Drive)</small></span></a>
+
+    <h3 style="margin-top:18px; color:var(--navy);">🌍 함께 쓴 데이터</h3>
+    <a href="https://amazon-reviews-2023.github.io/" target="_blank" rel="noopener"><span class="ic">🛍️</span><span><b>Amazon Reviews 2023 (McAuley Lab, UC San Diego)</b><small>전 세계가 함께 쓰는 진짜 후기 데이터 보물창고</small></span></a>
+
+    <div class="note">💡 구글 드라이브 자료는 처음엔 비공개일 수 있어요. 친구들에게 보여주려면 드라이브에서 <b>‘공유 → 링크가 있는 모든 사용자’</b>로 한 번만 바꿔주면 돼요!</div>
   </section>
 
-  <!-- 7. 사람 채점 -->
-  <section class="page" id="p7">
-    <span class="tag">7장 · 사람도 함께 채점해요</span>
-    <div class="art">
-      <svg viewBox="0 0 200 200">
-        <rect x="48" y="46" width="104" height="120" rx="10" fill="#fff" stroke="#a0c4ff" stroke-width="3"/>
-        <line x1="62" y1="74" x2="138" y2="74" stroke="#eed6f0" stroke-width="4"/>
-        <line x1="62" y1="94" x2="138" y2="94" stroke="#eed6f0" stroke-width="4"/>
-        <text x="100" y="128" font-size="24" text-anchor="middle">⭐⭐⭐</text>
-        <text x="100" y="152" font-size="14" text-anchor="middle" fill="#4a3d5e">5가지 질문</text>
-      </svg>
-    </div>
-    <p>컴퓨터만 믿으면 안 되겠죠?</p>
-    <p>선생님들이 직접 읽어보고 <b>5가지 질문</b>으로 별점을 매겨요. (내용·감정·말투가 나다운지 확인!)</p>
-  </section>
+  <p class="foot">✍️ 마음 지문을 찾아라! · 과학을 쉽고 재미있게 · CHA University · 2026<br>
+  Made with ❤️ for curious kids. (이 이야기는 교육용으로 만든 과학 그림책이에요.)</p>
 
-  <!-- 8. 결과 -->
-  <section class="page" id="p8">
-    <span class="tag">8장 · 짜잔! 결과는?</span>
-    <div class="bars">
-      <div class="bar" style="height:60px">낮음<span>다른 로봇</span></div>
-      <div class="bar" style="height:78px">중간<span>비슷한 친구</span></div>
-      <div class="bar win" style="height:135px">최고!<span>우리 AI</span></div>
-    </div>
-    <p style="margin-top:30px">내 리뷰를 배운 AI가 <b class="big">가장 나처럼</b> 글을 썼어요!</p>
-    <p>심지어 <b>나랑 제일 비슷한 사람</b>도 진짜 내 말투를 따라오지 못했답니다. 😎</p>
-  </section>
-
-  <!-- 9. 마무리 + 링크 -->
-  <section class="page" id="p9">
-    <h2>🎒 더 알아보기</h2>
-    <p style="margin-bottom:14px">진짜 연구 자료가 궁금하다면?<br/>아래를 눌러 보세요!</p>
-    <div class="links" id="resourceLinks">
-      <a href="#" data-key="paper"><span class="ico">📄</span><span>논문 (어른용)<small>Mindprint 추천 연구 본문</small></span></a>
-      <a href="#" data-key="nb5"><span class="ico">🧪</span><span>실험 코드 ①<small>GPT-5.4-mini 노트북</small></span></a>
-      <a href="#" data-key="nb4"><span class="ico">🧪</span><span>실험 코드 ②<small>GPT-4o-mini 노트북</small></span></a>
-      <a href="https://sdkparkforbi.github.io/review-validation/" target="_blank"><span class="ico">✅</span><span>사람 평가 도구<small>AI 리뷰 vs 진짜 리뷰 채점</small></span></a>
-      <a href="#" data-key="folder"><span class="ico">📁</span><span>전체 자료실<small>구글 드라이브 모음 (논문·코드·평가표)</small></span></a>
-    </div>
-    <p style="margin-top:18px; font-size:14px; color:#a08">고마워요! 다시 보려면 ◀ 를 눌러요 🌟</p>
-  </section>
-
-  <div class="pagenum" id="pagenum"></div>
-  <div class="hint">← → 넘기기</div>
-  <div id="controls">
-    <button class="nav" id="prev" aria-label="이전">◀</button>
-    <div id="dots"></div>
-    <button class="nav" id="next" aria-label="다음">▶</button>
-  </div>
 </div>
 
 <script>
-  // 자료 링크: 구글 드라이브 업로드 후 채워집니다.
-  const LINKS = {
-    paper: "https://drive.google.com/file/d/14JWFU2rLZsl-6AhzdQW12eOc3bSnaUZM/view?usp=drivesdk",
-    nb5:   "https://colab.research.google.com/drive/1na5UMbAsYTUB84DvMwaacubI-tHPKzmA",
-    nb4:   "https://colab.research.google.com/drive/11qsWnPr-KsFYfU-UthY1FefbEpgLBlwN",
-    folder:"https://drive.google.com/drive/folders/1dUM8b2-C5lbns0MYKwZ8zZliHtlWdiXg"
-  };
-  document.querySelectorAll('#resourceLinks a[data-key]').forEach(a=>{
-    const u = LINKS[a.dataset.key];
-    if(u && !u.endsWith('_URL')){ a.href=u; a.target="_blank"; a.rel="noopener"; }
-    else { a.addEventListener('click',e=>{e.preventDefault(); alert('곧 링크가 연결돼요!');}); }
-  });
+// Reveal scenes on scroll
+const io=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('show');});},{threshold:.12});
+document.querySelectorAll('.scene').forEach(s=>io.observe(s));
 
-  const pages=[...document.querySelectorAll('.page')];
-  const dots=document.getElementById('dots');
-  let i=0;
-  pages.forEach((_,n)=>{const d=document.createElement('div');d.className='dot';dots.appendChild(d);});
-  const dotEls=[...document.querySelectorAll('.dot')];
-  const prev=document.getElementById('prev'), next=document.getElementById('next');
-  const pagenum=document.getElementById('pagenum');
-  function show(n){
-    i=Math.max(0,Math.min(pages.length-1,n));
-    pages.forEach((p,k)=>p.classList.toggle('active',k===i));
-    dotEls.forEach((d,k)=>d.classList.toggle('on',k===i));
-    prev.disabled=(i===0); next.disabled=(i===pages.length-1);
-    pagenum.textContent=(i+1)+' / '+pages.length;
+// Build result grids (n out of 100)
+function fillGrid(id, n){
+  const g=document.getElementById(id); const on=new Set(); let i=0;
+  while(on.size<n){ on.add((i*7+3)%100); i++; }
+  for(let k=0;k<100;k++){const d=document.createElement('div');d.className='dot'+(on.has(k)?' on':'');g.appendChild(d);}
+}
+const result=document.querySelector('.score');
+let played=false;
+const io2=new IntersectionObserver((es)=>{es.forEach(e=>{
+  if(e.isIntersecting && !played){ played=true;
+    fillGrid('g1',46); fillGrid('g2',49); fillGrid('g3',59);
+    countTo('s1',46,900); countTo('s2',49,1100); countTo('s3',59,1500);
+    setTimeout(()=>{document.getElementById('reveal').style.opacity=1;},1600);
+    confetti();
   }
-  prev.onclick=()=>show(i-1); next.onclick=()=>show(i+1);
-  document.addEventListener('keydown',e=>{
-    if(e.key==='ArrowRight') show(i+1);
-    if(e.key==='ArrowLeft') show(i-1);
-  });
-  let x0=null;
-  document.getElementById('book').addEventListener('touchstart',e=>x0=e.touches[0].clientX,{passive:true});
-  document.getElementById('book').addEventListener('touchend',e=>{
-    if(x0===null)return; const dx=e.changedTouches[0].clientX-x0;
-    if(dx<-40) show(i+1); else if(dx>40) show(i-1); x0=null;
-  },{passive:true});
-  show(0);
+});},{threshold:.3});
+if(result) io2.observe(result);
+
+function countTo(id,target,dur){
+  const el=document.getElementById(id); let start=null;
+  function tick(t){ if(!start)start=t; const p=Math.min((t-start)/dur,1);
+    el.textContent=Math.round(p*target); if(p<1)requestAnimationFrame(tick);}
+  requestAnimationFrame(tick);
+}
+
+// Tiny confetti 🎉
+function confetti(){
+  for(let i=0;i<70;i++){
+    const s=document.createElement('div');
+    s.textContent=['🎉','✨','🎊','⭐','✍️'][i%5];
+    s.style.cssText=`position:fixed;left:${Math.random()*100}vw;top:-30px;font-size:${12+Math.random()*16}px;z-index:99;pointer-events:none;transition:transform 2.6s ease-in, opacity 2.6s;`;
+    document.body.appendChild(s);
+    requestAnimationFrame(()=>{s.style.transform=`translateY(${100+Math.random()*20}vh) rotate(${Math.random()*720}deg)`;s.style.opacity=0;});
+    setTimeout(()=>s.remove(),2700);
+  }
+}
 </script>
 </body>
 </html>
